@@ -1,0 +1,263 @@
+---
+title: "PRUEBAS DE NORMALIDAD"
+author: "AGUILAR FLORES MARIANA"
+date: "2026-11-10"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Cargamos los paquetes necesarios
+
+```{r}
+library(rio)
+library(here)
+```
+
+# Cargar los datos
+
+```{r}
+data_diabetes <- rio::import("C:/Users/HP/Desktop/data/diabetes_limpio.csv")
+```
+
+```{r}
+names(data_diabetes)
+```
+
+# 1. Para datos continuos
+
+## Para la variable glucosa_2h
+
+Esta variable corresponde a los niveles de glucosa en sangre medidos a las 2 horas, expresados en mg/dL. Para evaluar si presenta una distribución normal, utilizamos la prueba de Shapiro-Wilk.
+
+```{r}
+shapiro.test(na.omit(data_diabetes$glucosa_2h))
+```
+
+**Interpretación de la prueba de normalidad**
+
+**H0:** Los datos de glucosa a las 2 horas presentan una distribución normal.
+
+**H1:** Los datos de glucosa a las 2 horas no presentan una distribución normal.
+
+**Nivel de significancia (margen de error):** 5% = 0.05.
+
+**Valor p:** 1.72e-11 = 0.0000000000172 \< 0.05.
+
+**Decisión:** Se rechaza H0 a favor de H1, debido a que el valor p es menor que 0.05.
+
+**Conclusión: Los datos de glucosa a las 2 horas de los pacientes de nuestra base de datos de diabetes no presentan una distribución normal.**
+
+## Para la variable IMC
+
+Esta variable corresponde al índice de masa corporal de los pacientes de la base de datos de diabetes, expresado en kg/m². Para evaluar si presenta una distribución normal, utilizamos la prueba de Shapiro-Wilk.
+
+```{r}
+imc_datos <- as.numeric(
+  gsub(",", ".", as.character(data_diabetes$imc))
+)
+
+shapiro.test(na.omit(imc_datos))
+```
+
+**Interpretación de la variable IMC**
+
+**H0:** Los datos del índice de masa corporal (IMC) presentan una distribución normal.
+
+**H1:** Los datos del índice de masa corporal (IMC) no presentan una distribución normal.
+
+**Nivel de significancia:** 5% = 0.05.
+
+**Valor p:** 8.558e-09 = 0.000000008558 \< 0.05.
+
+**Decisión:** Se rechaza H0 a favor de H1, debido a que el valor p es menor que 0.05.
+
+**Conclusión: Los datos del índice de masa corporal (IMC) de los pacientes de nuestra base de datos de diabetes no presentan una distribución normal.**
+
+## Para la variable presion_sanguinea
+
+Esta variable corresponde a la presión arterial diastólica de los participantes, expresada en mmHg. Para evaluar si los datos presentan una distribución normal, utilizaremos la prueba de Shapiro-Wilk mediante la función shapiro.test() de RStudio.
+
+```{r}
+shapiro.test(data_diabetes$presion_sanguinea)
+```
+
+**Interpretación de la variable presión sanguínea**
+
+**H0:** Los datos de presión sanguínea presentan una distribución normal.
+
+**H1:** Los datos de presión sanguínea no presentan una distribución normal.
+
+**Nivel de significancia (margen de error):** 5% = 0.05.
+
+**Estadístico W:** 0.99031.
+
+**Valor p:** 9.451e-05 = 0.00009451 \< 0.05.
+
+**Decisión:** Se rechaza H0 a favor de H1, debido a que el valor p es menor que 0.05.
+
+**Conclusión: Los datos de presión sanguínea de los participantes de nuestra base de datos de diabetes no presentan una distribución normal según la prueba de Shapiro-Wilk.**
+
+## Para la variable insulina_2h
+
+Esta variable corresponde a los niveles de insulina medidos a las 2 horas. Para evaluar si presentan una distribución normal, utilizaremos la prueba de Shapiro-Wilk.
+
+```{r}
+shapiro.test(na.omit(data_diabetes$insulina_2h))
+```
+
+**Interpretación de la variable insulina_2h**
+
+**H0:** Los datos de insulina a las 2 horas presentan una distribución normal.
+
+**H1:** Los datos de insulina a las 2 horas no presentan una distribución normal.
+
+**Nivel de significancia (margen de error):** 5% = 0.05.
+
+**Estadístico W:** 0.8041.
+
+**Valor p:** \< 2.2e-16, es decir, menor que 0.00000000000000022 y menor que 0.05.
+
+**Decisión:** Se rechaza H0 a favor de H1, debido a que el valor p es menor que 0.05.
+
+**Conclusión:** Los datos de insulina a las 2 horas de los participantes de nuestra base de datos de diabetes no presentan una distribución normal según la prueba de Shapiro-Wilk.
+
+## Para la variable pliegue_triceps
+
+Esta variable corresponde al grosor del pliegue cutáneo del tríceps de los participantes, expresado en milímetros. Para evaluar si presenta una distribución normal, utilizaremos la prueba de Shapiro-Wilk.
+
+```{r}
+shapiro.test(na.omit(data_diabetes$pliegue_triceps))
+```
+
+**Interpretación de la variable pliegue_triceps**
+
+**H0:** Los datos del pliegue cutáneo del tríceps presentan una distribución normal.
+
+**H1:** Los datos del pliegue cutáneo del tríceps no presentan una distribución normal.
+
+**Nivel de significancia (margen de error):** 5% = 0.05.
+
+**Estadístico W:** 0.968.
+
+**Valor p:** 1.776e-09 = 0.000000001776 \< 0.05.
+
+**Decisión:** Se rechaza H0 a favor de H1, debido a que el valor p es menor que 0.05.
+
+**Conclusión:** Los datos del pliegue cutáneo del tríceps de los participantes de nuestra base de datos de diabetes no presentan una distribución normal según la prueba de Shapiro-Wilk.
+
+## Para la variable edad
+
+Esta variable corresponde a la edad de los participantes, expresada en años. Para evaluar si presenta una distribución normal, utilizaremos la prueba de Shapiro-Wilk.
+
+```{r}
+shapiro.test(na.omit(data_diabetes$edad))
+```
+
+**Interpretación de la variable edad**
+
+**H0:** Los datos de edad de los participantes presentan una distribución normal.
+
+**H1:** Los datos de edad de los participantes no presentan una distribución normal.
+
+**Nivel de significancia (margen de error):** 5% = 0.05.
+
+**Estadístico W:** 0.87477.
+
+**Valor p:** \< 2.2e-16, por lo tanto, p \< 0.05.
+
+**Decisión:** Se rechaza H0 a favor de H1, debido a que el valor p es menor que 0.05.
+
+Conclusión: Los datos de edad de los participantes de nuestra base de datos de diabetes no presentan una distribución normal según la prueba de Shapiro-Wilk.
+
+## Para la variable num_embarazos
+
+Esta variable corresponde al número de embarazos registrados en las participantes de nuestra base de datos de diabetes. Para evaluar si presenta una distribución normal, utilizaremos la prueba de Shapiro-Wilk.
+
+```{r}
+shapiro.test(na.omit(data_diabetes$num_embarazos))
+```
+
+**Interpretación de la variable num_embarazos**
+
+**H0:** Los datos del número de embarazos presentan una distribución normal.
+
+**H1:** Los datos del número de embarazos no presentan una distribución normal.
+
+**Nivel de significancia:** 5% = 0.05.
+
+**Estadístico W:** 0.90428.
+
+**Valor p:** \< 2.2e-16 \< 0.05.
+
+**Decisión:** Se rechaza H0 a favor de H1, debido a que el valor p es menor que 0.05.
+
+**Conclusión: Los datos del número de embarazos de las participantes de nuestra base de datos de diabetes no presentan una distribución normal según la prueba de Shapiro-Wilk.**
+
+## Para la variable historial_diabetes
+
+Esta variable corresponde al índice de antecedentes familiares de diabetes de los participantes de nuestra base de datos. Para evaluar si presenta una distribución normal, utilizaremos la prueba de Shapiro-Wilk.
+
+```{r}
+historial_datos <- as.numeric(
+  gsub(",", ".", as.character(data_diabetes$historial_diabetes))
+)
+
+shapiro.test(na.omit(historial_datos))
+```
+
+**Interpretación de la variable historial_diabetes**
+
+**H0:** Los datos del índice de antecedentes familiares de diabetes presentan una distribución normal.
+
+**H1:** Los datos del índice de antecedentes familiares de diabetes no presentan una distribución normal.
+
+**Nivel de significancia:** 5% = 0.05.
+
+**Estadístico W:** 0.8352.
+
+**Valor p:** \< 2.2e-16 \< 0.05.
+
+**Decisión:** Se rechaza H0 a favor de H1, debido a que el valor p es menor que 0.05.
+
+**Conclusión: Los datos del índice de antecedentes familiares de diabetes de los participantes de nuestra base de datos no presentan una distribución normal según la prueba de Shapiro-Wilk.**
+
+## 2. Para datos categóricos
+
+Nuestra base de datos contiene información sobre el diagnóstico de diabetes de los participantes. Esta variable permite identificar a los pacientes con diagnóstico positivo y negativo de diabetes.
+
+```{r}
+table(data_diabetes$diagnostico)
+```
+
+En nuestra base de datos de diabetes se identificaron 268 participantes diabéticos y 500 no diabéticos, de un total de 768 participantes. Para evaluar si las frecuencias observadas difieren de las esperadas, utilizaremos la prueba de chi-cuadrado de bondad de ajuste.
+
+**Un estudio previo realizado en Perú (2015)**, denominado PERUDIAB, reportó una prevalencia de diabetes mellitus del **7,0 %** en adultos de 25 años o más de zonas urbanas y suburbanas del país. DOI: [10.1136/bmjdrc-2015-000110](https://doi.org/10.1136/bmjdrc-2015-000110)
+
+En este caso, la prevalencia del estudio previo representa el valor esperado, mientras que la prevalencia observada en nuestra base de datos de diabetes representa el valor observado.
+
+En nuestra muestra de **768 participantes, 268 presentan diabetes y 500 no presentan diabetes, lo que corresponde a una proporción observada de 34,90 %.**
+
+Uno de los objetivos de nuestro análisis es evaluar si la proporción observada de diabetes difiere significativamente de la proporción esperada del **7,0 %**. Para ello, utilizaremos la prueba de bondad de ajuste de **chi-cuadrado**.
+
+*Las hipótesis de esta prueba son las siguientes:*
+
+- **Hipótesis nula (H0):** *No existe* una diferencia significativa entre la proporción observada de pacientes con diabetes en nuestra base de datos y la proporción esperada del 7,0 % reportada en el estudio PERUDIAB.
+- **Hipótesis alternativa** (H1): *Existe* una diferencia significativa entre la proporción observada de pacientes con diabetes en nuestra base de datos y la proporción esperada del 7,0 % reportada en el estudio PERUDIAB.
+
+En R, esta prueba se realiza mediante la función chisq.test(), a la cual se deben proporcionar los valores observados y las proporciones esperadas para llevar a cabo la comparación.
+
+```{r}
+chisq.test(
+  x = c(268, 500),
+  p = c(0.07, 0.93)
+)
+```
+
+**Interpretación**
+
+**P valor:** \< 2.2e-16 \< 0.05, se rechaza H0 a favor de H1.
+
+Dado que el valor de p es menor a 0.05, podemos concluir que las proporciones observadas de pacientes con diabetes en nuestra base de datos son significativamente diferentes de las proporciones esperadas según el estudio PERUDIAB, que reportó una prevalencia del 7.0 %.
